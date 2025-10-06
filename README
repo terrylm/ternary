@@ -1,0 +1,32 @@
+The purpose of this repository is to eventually create a fully ternary computer, starting with the CPU.
+It should be noted that there are many flavores of ternary, this project is about Ballanced Ternary.
+
+There are not a lot of standards in ternary, so the following unit sizes have been adopted and created:
+
+Name	Trits	Description
+Trit	1		The basic unit (analogous to a bit in binary, 3 possible values -1, 0, and 1, aka: - 0 +).
+Tribble	3		A small group (like a nibble in binary, 27 possible values: -13 to +13).
+Tryte	9		3 tribbles (like a byte, 19,683 values: -9,841 to +9,841).
+Terd	27		3 trytes (ternary word, ~7.6 × 10^12 values: -3.8 × 10^12 to +3.8 × 10^12).
+Dump	81		3 terds (for larger operations, enormous range: ~4.4 × 10^38 values).
+Pool	243		3 Dumps (not likely to ever be implimented, range +/- infinity, almost.)
+
+Yes the puns are intentional.
+
+Plans are a bit loose, currently figuring on a Terd wide data bus, and also a Terd wide address bus.
+Though the first machine built might only have a Tryte wide address bus in order to simplify things.
+It is desired that the CPU have the ability to work directly with Dump wide data, though it will have
+to be moved in/out of memory a Terd at a time. The thought is that this might be advantages for working
+with truly large numbers, such as in some fields of the sciences.
+
+I know not what I am doing, but am trying to do it anyway. Interested parties are welcome.
+
+Terry Mackintosh
+
+Some URLs of interest: (In no particular order.)
+
+https://homepage.cs.uiowa.edu/~jones/ternary/
+https://hajim.rochester.edu/ece/sites/friedman/papers/TEmerging_24.pdf
+https://louis-dr.github.io/ternalu3.html
+https://www.logiccircuit.org/forum/viewtopic.php?t=9754
+

@@ -1,7 +1,0 @@
-Name	Trits	Description
-Trit	1		The basic unit (analogous to a bit in binary).
-Tribble	3		A small group (like a nibble in binary, 27 possible values: -13 to +13).
-Tryte	9		3 tribbles (like a byte, 19,683 values: -9,841 to +9,841).
-Terd	27		3 trytes (your word size, ~7.6 × 10^12 values: -3.8 × 10^12 to +3.8 × 10^12).
-Dump	81		3 terds (for larger operations, enormous range: ~4.4 × 10^38 values).
-

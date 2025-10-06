@@ -1,0 +1,19 @@
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/inverter.sch
+**.subckt inverter OUT IN
+*.opin OUT
+*.ipin IN
+M1 OUT IN VDD VCC pmos w=5u l=0.18u m=1
+M2 OUT IN VSS VSS nmos w=5u l=0.18u m=1
+M3 net1 IN GND GND nmos_depl w=5u l=0.18u m=1
+M4 net1 IN OUT OUT pmos_depl w=5u l=0.18u m=1
+**** begin user architecture code
+.model pmos PMOS (LEVEL=1 VTO=-2 KP=0.05 RS=5 RD=5 LAMBDA=0.001)
+.model nmos NMOS (LEVEL=1 VTO=2 KP=0.05 RS=5 RD=5 LAMBDA=0.001)
+.model pmos_depl PMOS (LEVEL=1 VTO=2 KP=0.05 RS=5 RD=5 LAMBDA=0.001)
+.model nmos_depl NMOS (LEVEL=1 VTO=-2 KP=0.05 RS=5 RD=5 LAMBDA=0.001)
+**** end user architecture code
+**.ends
+.GLOBAL VSS
+.GLOBAL VDD
+.GLOBAL GND
+.end

@@ -1,0 +1,29 @@
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/bench.sch
+**.subckt bench
+V1 VDD GND 2.5
+V2 GND VSS 2.5
+V3 net1 VSS 5
+C1 net2 GND 10p m=1
+x1 net1 net2 inverter
+**.ends
+
+* expanding   symbol:  /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/inverter.sym # of pins=2
+** sym_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/inverter.sym
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/inverter.sch
+.subckt inverter A Z
+*.opin Z
+*.ipin A
+M1 Z A VDD VDD pmos w=2u l=0.18u m=1
+M2 Z A VSS VSS nmos w=1u l=0.18u m=1
+R1 Z GND 500 m=1
+**** begin user architecture code
+.model pmos PMOS (LEVEL=1 VTO=-3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+.model nmos NMOS (LEVEL=1 VTO=3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+
+**** end user architecture code
+.ends
+
+.GLOBAL VSS
+.GLOBAL VDD
+.GLOBAL GND
+.end

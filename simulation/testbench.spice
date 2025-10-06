@@ -1,0 +1,61 @@
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/testbench.sch
+**.subckt testbench
+V1 VDD GND 2.5
+V2 GND VSS 2.5
+C1 !OUT GND 10p m=1
+V3 IN VSS PWL(0 0 0.5s 5 1s 0 r=0)
+x1 IN !OUT not
+x4 !OUT VSS NOUT nor2
+C2 NOUT GND 10p m=1
+**** begin user architecture code
+.tran 0.01s 2s
+.options reltol=1e-4 abstol=1e-6
+.control
+set num_threads=8
+run
+write testbench.raw all
+quit
+.endc
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/not.sym # of pins=2
+** sym_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/not.sym
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/not.sch
+.subckt not A Z
+*.opin Z
+*.ipin A
+M1 Z A VDD VDD pmos w=2u l=0.18u m=1
+M2 Z A VSS VSS nmos w=1u l=0.18u m=1
+R1 Z GND 500 m=1
+**** begin user architecture code
+.model pmos PMOS (LEVEL=1 VTO=-3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+.model nmos NMOS (LEVEL=1 VTO=3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+
+**** end user architecture code
+.ends
+
+
+* expanding   symbol:  /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/nor2.sym # of pins=3
+** sym_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/nor2.sym
+** sch_path: /home/terry/CAD/Electronics/Xschem/Ternary/static_gates/nor2.sch
+.subckt nor2 A B Z
+*.opin Z
+*.ipin A
+*.ipin B
+M1 Z B net1 VDD pmos w=2u l=0.18u m=1
+M2 Z B VSS VSS nmos w=1u l=0.18u m=1
+R1 Z GND 500 m=1
+M3 Z A VSS VSS nmos w=1u l=0.18u m=1
+M4 net1 A VDD VDD pmos w=2u l=0.18u m=1
+**** begin user architecture code
+.model pmos PMOS (LEVEL=1 VTO=-3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+.model nmos NMOS (LEVEL=1 VTO=3.20 KP=0.10 RS=5 RD=5 LAMBDA=0.001)
+
+**** end user architecture code
+.ends
+
+.GLOBAL VDD
+.GLOBAL VSS
+.GLOBAL GND
+.end
